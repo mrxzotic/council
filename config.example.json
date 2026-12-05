@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "host": "auto",
+  "billing_mode": "subscription",
+  "default_mode": "quick",
+  "default_preset": "default",
+  "allow_prerelease_cli": false,
+  "save_raw_logs": false,
+  "retro_interval_days": 30,
+  "providers": {
+    "codex": {
+      "enabled": true,
+      "cli": "auto",
+      "model": "default",
+      "effort": "high",
+      "service_tier": null,
+      "timeout_seconds": 300
+    },
+    "claude": {
+      "enabled": true,
+      "cli": "auto",
+      "model": "default",
+      "effort": "medium",
+      "timeout_seconds": 300
+    },
+    "gemini": {
+      "enabled": true,
+      "cli": "auto",
+      "model": "default",
+      "timeout_seconds": 300
+    }
+  },
+  "presets": {
+    "default": {
+      "description": "Fast 1-round adversarial critique using each CLI's configured default model.",
+      "max_rounds": 1,
+      "members": {}
+    },
+    "deep": {
+      "description": "Multi-round debate (up to 3 rounds + low-effort ratification).",
+      "max_rounds": 3,
+      "ratification_effort": "low",
+      "members": {
+        "codex": { "effort": "high", "timeout_seconds": 600 },
+        "claude": { "effort": "high", "timeout_seconds": 480 }
+      }
+    }
+  }
+}
